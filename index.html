@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html>
+    <script>
+        let running = false,timer;
+        function setlight(color) {
+            document.getElementById("light").style.background = color ||
+"Red"        }
+        function showRed(next)
+        {
+            setlight("red");
+            timer = setTimeout(next, 900);
+        }
+        function showGreen(next)
+        {
+            setlight("green");
+            timer = setTimeout(next, 800);
+        }
+        function showYellow(next)
+        {
+            setlight("yellow");
+            timer = setTimeout(next, 900);
+        }
+        function cycle()
+        {
+            if (!running) return;
+            showRed(function() {
+                showGreen(function() {
+                    showYellow(function() {
+                        cycle();
+                    });
+                });
+            });
+        }
+        function stopLight() {
+            running = false;
+            clearTimeout(timer);
+            setlight("");
+            document.getElementById("msg").innerText = "Stopped";
+            document.getElementById("btn-start").disabled = false;
+            document.getElementById("btn-stop").disabled = true;
+        }
+        function startLight() {
+            if (running) return;
+            running = true;
+            cycle();
+            document.getElementById("btn-start").disabled = true;
+            document.getElementById("btn-stop").disabled = false;
+        }
+    </script>
+
+<head>
+
+    <style>
+        #light {
+
+            width: 250px;
+
+            height: 250px;
+
+            border-radius: 60%;
+
+            background: maroon;
+
+            margin: 20px auto
+        }
+
+        button {
+
+            padding: 25px;
+
+            margin: 10px
+        }
+    </style>
+
+</head>
+
+<body bgcolor="black">
+
+    <div id="light"></div>
+
+    <p id="msg"></p>
+
+    <button id="btn-start" onclick="startLight()" style="padding: 25px; margin: 10px;background-color: cornflowerblue;font-family: cursive;font-size: 40px;">Start</button>
+
+    <button id="btn-stop" onclick="stopLight()" style="padding: 25px; margin: 10px;background-color: cornflowerblue;font-family: cursive;font-size: 40px;" disabled>Stop</button>
+    
